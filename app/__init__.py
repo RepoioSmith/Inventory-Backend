@@ -16,7 +16,7 @@ def create_app():
     try:
         db.initialize()
     except Exception as e:
-        print(f"Error conectando a BD: {e}")
+        print(f"Error al conectarse a BD: {e}")
 
     # 4. Registrar Blueprints (Rutas)
     app.register_blueprint(product_bp, url_prefix='/api/products')
