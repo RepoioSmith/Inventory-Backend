@@ -9,6 +9,14 @@ def get_products():
     products = ProductModel.get_all()
     return jsonify(products), 200
 
+@product_bp.route('/<product_id>', methods=['GET'])
+def get_product_by_id(product_id):
+    product = ProductModel.get_by_id(product_id)
+    if product:
+        return jsonify(product), 200
+    else:
+        return jsonify({"error": "Producto no encontrado"}), 404
+
 @product_bp.route('/', methods=['POST'])
 def create_product():
     data = request.get_json()
@@ -37,3 +45,4 @@ def update_product(product_id):
         return jsonify({"message": "Producto actualizado"}), 200
     else:
         return jsonify({"error": "Producto no encontrado o no modificado"}), 404
+    

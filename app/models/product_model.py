@@ -40,3 +40,10 @@ class ProductModel:
             {"$set": updated_product}
         )
         return result.modified_count > 0
+    
+    @staticmethod
+    def get_by_id(product_id):
+        doc = db.db.products.find_one({"_id": ObjectId(product_id)})
+        if doc:
+            doc['_id'] = str(doc['_id'])
+        return doc
