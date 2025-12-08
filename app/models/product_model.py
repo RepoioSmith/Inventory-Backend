@@ -22,3 +22,21 @@ class ProductModel:
         }
         result = db.db.products.insert_one(new_product)
         return str(result.inserted_id)
+    
+    @staticmethod
+    def delete(product_id):
+        result = db.db.products.delete_one({"_id": ObjectId(product_id)})
+        return result.deleted_count > 0
+    
+    @staticmethod
+    def update(product_id, data):
+        updated_product = {
+            "sku": data.get("sku"),
+            "nombre": data.get("nombre"),
+            "cantidad": data.get("cantidad")
+        }
+        result = db.db.products.update_one(
+            {"_id": ObjectId(product_id)},
+            {"$set": updated_product}
+        )
+        return result.modified_count > 0

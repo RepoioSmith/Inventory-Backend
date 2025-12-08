@@ -17,3 +17,23 @@ def create_product():
         
     product_id = ProductModel.create(data)
     return jsonify({"message": "Producto creado", "id": product_id}), 201
+
+@product_bp.route('/<product_id>', methods=['DELETE'])
+def delete_product(product_id):
+    success = ProductModel.delete(product_id)
+    if success:
+        return jsonify({"message": "Producto eliminado"}), 200
+    else:
+        return jsonify({"error": "Producto no encontrado"}), 404
+    
+@product_bp.route('/<product_id>', methods=['PUT'])
+def update_product(product_id):
+    data = request.get_json()
+    if not data:
+        return jsonify({"error": "No data provided"}), 400
+        
+    success = ProductModel.update(product_id, data)
+    if success:
+        return jsonify({"message": "Producto actualizado"}), 200
+    else:
+        return jsonify({"error": "Producto no encontrado o no modificado"}), 404
