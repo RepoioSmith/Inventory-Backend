@@ -23,6 +23,6 @@ def create_app():
 
     @app.route('/')
     def index():
-        return {"status": "API Online", "author": "Marco Leon"}
+        return {"status": "API conectada", "author": "Marco Leon Aldaco"}
 
     return app
